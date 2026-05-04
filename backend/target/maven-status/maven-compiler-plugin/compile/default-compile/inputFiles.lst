@@ -1,0 +1,16 @@
+/app/src/main/java/com/tpa/backend/controller/ClaimController.java
+/app/src/main/java/com/tpa/backend/repository/ClaimDocumentRepository.java
+/app/src/main/java/com/tpa/backend/pdf/PdfService.java
+/app/src/main/java/com/tpa/backend/ruleengine/RuleEngineService.java
+/app/src/main/java/com/tpa/backend/service/ClaimService.java
+/app/src/main/java/com/tpa/backend/ocr/OcrService.java
+/app/src/main/java/com/tpa/backend/model/Claim.java
+/app/src/main/java/com/tpa/backend/model/ClaimDocument.java
+/app/src/main/java/com/tpa/backend/storage/StorageService.java
+/app/src/main/java/com/tpa/backend/repository/RuleTriggerLogRepository.java
+/app/src/main/java/com/tpa/backend/repository/ClaimRepository.java
+/app/src/main/java/com/tpa/backend/repository/ExtractedFieldRepository.java
+/app/src/main/java/com/tpa/backend/model/RuleTriggerLog.java
+/app/src/main/java/com/tpa/backend/model/ExtractedField.java
+/app/src/main/java/com/tpa/backend/BackendApplication.java
+/app/src/main/java/com/tpa/backend/dto/ClaimResponseDto.java
