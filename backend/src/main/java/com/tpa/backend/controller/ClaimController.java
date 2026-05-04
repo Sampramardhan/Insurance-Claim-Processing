@@ -1,6 +1,7 @@
 package com.tpa.backend.controller;
 
 import com.tpa.backend.dto.ClaimResponseDto;
+import com.tpa.backend.dto.ReviewRequestDto;
 import com.tpa.backend.model.Claim;
 import com.tpa.backend.pdf.PdfService;
 import com.tpa.backend.repository.ClaimRepository;
@@ -68,6 +69,26 @@ public class ClaimController {
             headers.setContentDispositionFormData("filename", "claim_" + claimId + ".pdf");
             
             return new ResponseEntity<>(pdfBytes, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+    }
+
+    @PutMapping("/{claimId}/review")
+    public ResponseEntity<?> manualReview(@PathVariable String claimId, @RequestBody ReviewRequestDto request) {
+        try {
+            Claim claim = claimService.processManualReview(claimId, request);
+            return ResponseEntity.ok(claim);
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Error processing review: " + e.getMessage());
+        }
+    }
+
+    @GetMapping("/{claimId}/duplicates")
+    public ResponseEntity<List<Claim>> getDuplicates(@PathVariable String claimId) {
+        try {
+            List<Claim> duplicates = claimService.findDuplicates(claimId);
+            return ResponseEntity.ok(duplicates);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
         }

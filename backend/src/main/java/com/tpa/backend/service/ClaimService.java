@@ -1,6 +1,7 @@
 package com.tpa.backend.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tpa.backend.dto.ReviewRequestDto;
 import com.tpa.backend.model.Claim;
 import com.tpa.backend.model.ClaimDocument;
 import com.tpa.backend.model.ExtractedField;
@@ -110,5 +111,36 @@ public class ClaimService {
         claim.setProcessedAt(LocalDateTime.now());
 
         return claimRepository.save(claim);
+    }
+
+    @Transactional
+    public Claim processManualReview(String claimId, ReviewRequestDto request) {
+        Claim claim = claimRepository.findById(claimId).orElseThrow(() -> new RuntimeException("Claim not found"));
+        
+        // Update status and reason
+        claim.setFinalStatus(request.getDecision());
+        claim.setReason("Manual Review Decision: " + request.getDecision() + ". Notes: " + request.getReviewNotes());
+        
+        // Optionally update extracted fields if provided
+        if (request.getUpdatedFields() != null && !request.getUpdatedFields().isEmpty()) {
+            for (ExtractedField field : claim.getExtractedFields()) {
+                if (request.getUpdatedFields().containsKey(field.getFieldName())) {
+                    field.setFieldValue(request.getUpdatedFields().get(field.getFieldName()));
+                }
+            }
+        }
+        
+        claim.setProcessedAt(LocalDateTime.now());
+        return claimRepository.save(claim);
+    }
+
+    public List<Claim> findDuplicates(String claimId) {
+        Claim claim = claimRepository.findById(claimId).orElseThrow(() -> new RuntimeException("Claim not found"));
+        List<Claim> allMatching = claimRepository.findByPolicyNumberAndCustomerNameAndCarrierName(
+                claim.getPolicyNumber(), claim.getCustomerName(), claim.getCarrierName());
+        
+        return allMatching.stream()
+                .filter(c -> !c.getClaimId().equals(claimId))
+                .toList();
     }
 }
